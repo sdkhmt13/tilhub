@@ -428,7 +428,8 @@ form.contact input,form.contact textarea{font:inherit;padding:12px 14px;border-r
       <input id="cName" placeholder="Атың" aria-label="Атың">
       <input id="cEmail" type="email" placeholder="Email" aria-label="Email">
       <textarea id="cMsg" rows="4" placeholder="Қай тілді үйренгің келеді?" aria-label="Хабарлама"></textarea>
-      <button class="btn btn-sky" type="submit">Жіберу</button>
+      <input id="cHoney" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="btn btn-sky" type="submit" id="cSend">Жіберу</button>
       <div id="cStatus" aria-live="polite"></div>
     </form>
   </div>
@@ -828,15 +829,40 @@ $('#chatRestart').addEventListener('click', startChat);
 $('#scenario').addEventListener('change', startChat);
 
 /* ---------- contact ---------- */
-$('#contactForm').addEventListener('submit', e => {
+const FEEDBACK_URL = 'https://formsubmit.co/ajax/Abzalazat2004@gmail.com';
+$('#contactForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const name = $('#cName').value.trim(), email = $('#cEmail').value.trim();
-  const st = $('#cStatus');
+  const form = e.target;
+  const name = $('#cName').value.trim(), email = $('#cEmail').value.trim(), msg = $('#cMsg').value.trim();
+  const st = $('#cStatus'), btn = $('#cSend');
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
     st.className = 'err-msg'; st.textContent = 'Атыңды және дұрыс email-ді енгіз.'; return;
   }
-  st.className = 'ok-msg'; st.textContent = 'Рақмет, ' + name + '! Өтінішің қабылданды (демо: деректер серверге жіберілмейді).';
-  e.target.reset();
+  if ($('#cHoney').value) return; // спам-бот
+  btn.disabled = true; btn.textContent = 'Жіберілуде...';
+  st.className = ''; st.textContent = '';
+  try {
+    const res = await fetch(FEEDBACK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name, email, message: msg || '—',
+        _subject: 'TilHub: жаңа өтініш — ' + name,
+        _replyto: email,
+        _template: 'table',
+        _captcha: 'false'
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
+    st.className = 'ok-msg'; st.textContent = 'Рақмет, ' + name + '! Өтінішің жіберілді, жақын арада хабарласамыз.';
+    form.reset();
+  } catch (err) {
+    st.className = 'err-msg';
+    st.textContent = 'Жіберу мүмкін болмады. Кейінірек қайталап көр немесе Abzalazat2004@gmail.com поштасына жаз.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Жіберу';
+  }
 });
 })();
 </script>
