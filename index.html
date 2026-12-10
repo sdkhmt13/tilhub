@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TilHub — Әлемді қазақша үйрен | AI Language Hub</title>
+<meta name="description" content="TilHub — қазақ тілі арқылы шет тілін үйренуге арналған ЖИ негізіндегі интерактивті платформа.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6a43 43 0 1 1-23.6 79l-15.9 8.3 4.6-16.4A43 43 0 0 1 50 6z' fill='%2300A3C4'/%3E%3Cpath d='M50 76V40' stroke='%23F5B700' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --sky:#00A3C4; --sky-d:#0087A3; --navy:#0B2545; --gold:#F5B700; --green:#2BB673; --red:#E5484D;
+  --bg:#F4F8FB; --card:#FFFFFF; --muted:#5B6B7F; --line:#DCE6EE;
+  --r:16px; --shadow:0 6px 24px rgba(11,37,69,.08);
+  --hfont:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --bfont:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--bfont);color:var(--navy);background:var(--bg);line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:var(--hfont);line-height:1.2;margin:0 0 .5em}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+a{color:var(--sky-d)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.eyebrow{display:inline-block;font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sky-d);margin-bottom:8px}
+.lead{font-size:1.1rem;color:var(--muted);max-width:720px}
+.ornament{height:14px;margin:8px 0 24px;background:
+  radial-gradient(circle at 7px 7px,transparent 4px,var(--gold) 4.5px,var(--gold) 6px,transparent 6.5px) 0 0/28px 14px repeat-x;opacity:.8;max-width:224px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-family:var(--hfont);font-weight:800;font-size:1.3rem}
+.brand svg{width:38px;height:38px}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--navy);font-weight:500;font-size:.95rem}
+.menu a:hover,.menu a.active{background:#E3F5F9;color:var(--sky-d)}
+.burger{display:none;background:none;border:0;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);margin:5px 0;border-radius:2px}
+@media (max-width:900px){
+  .burger{display:block}
+  .menu{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 16px;display:none}
+  .menu.open{display:flex}
+}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0B2545 0%,#0E3A63 55%,#00A3C4 140%);color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:1.15rem;color:#D6E7F2;max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;border:2px solid transparent;font-weight:600;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#FFC933}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-sky{background:var(--sky);color:#fff}
+.btn-sky:hover{background:var(--sky-d)}
+.btn-line{background:#fff;border-color:var(--line);color:var(--navy)}
+.btn-line:hover{border-color:var(--sky)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:28px;text-align:center}
+.hero-card svg{width:150px;height:150px}
+.hero-card .tag{display:inline-block;margin-top:12px;background:rgba(245,183,0,.15);color:var(--gold);padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9rem}
+@media (max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero-card{display:none}}
+
+/* cards */
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.g3,.g4,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--hfont);font-size:2.4rem;color:var(--sky-d);line-height:1.1}
+.stat small{color:var(--muted);font-size:.8rem}
+.icon{width:44px;height:44px;border-radius:12px;background:#E3F5F9;display:grid;place-items:center;margin-bottom:14px}
+.icon svg{width:24px;height:24px;stroke:var(--sky-d);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* chart */
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:120px 1fr 44px;align-items:center;gap:10px;font-size:.92rem}
+.bar .track{background:#EAF1F6;border-radius:8px;height:22px;position:relative;overflow:hidden}
+.bar .fill{height:100%;border-radius:8px;background:#9FB6C9;width:0;transition:width 1s ease}
+.bar.kz .fill{background:var(--sky)}
+.bar.kz{font-weight:700}
+.avgline{font-size:.85rem;color:var(--muted);margin-top:10px}
+.src{font-size:.8rem;color:var(--muted);margin-top:12px}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(5,1fr)}
+.steps li{list-style:none;background:#fff;border-radius:var(--r);padding:20px;border:1px solid var(--line);position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;margin-bottom:10px;font-family:var(--hfont)}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.steps{grid-template-columns:1fr}}
+.tulpar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tulpar span{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.9rem}
+.tulpar span.on{background:var(--gold);border-color:var(--gold);font-weight:700}
+
+/* interactive */
+#interactive{background:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.tab{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;color:var(--navy)}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none;background:var(--bg);border-radius:20px;padding:28px;border:1px solid var(--line)}
+.panel.show{display:block}
+.progress{height:8px;background:#DCE6EE;border-radius:8px;overflow:hidden;margin:8px 0 20px}
+.progress div{height:100%;background:var(--sky);width:0;transition:width .3s}
+.q{font-size:1.2rem;font-weight:600;margin-bottom:16px}
+.opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media (max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--navy)}
+.opt:hover:not([disabled]){border-color:var(--sky)}
+.opt.ok{border-color:var(--green);background:#E7F7EE}
+.opt.bad{border-color:var(--red);background:#FDECEC}
+.feedback{min-height:28px;margin-top:14px;font-weight:500}
+.result{text-align:center}
+.level{font-family:var(--hfont);font-size:3.4rem;font-weight:800;color:var(--sky-d);line-height:1}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+
+/* flashcards */
+.fc-wrap{perspective:1000px;max-width:440px;margin:0 auto}
+.flashcard{width:100%;height:240px;position:relative;transform-style:preserve-3d;transition:transform .5s;cursor:pointer;border:0;background:none;padding:0}
+.flashcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:20px;box-shadow:var(--shadow)}
+.front{background:#fff;border:2px solid var(--sky)}
+.back{background:var(--navy);color:#fff;transform:rotateY(180deg)}
+.word{font-family:var(--hfont);font-size:2.1rem;font-weight:800}
+.back .word{color:var(--gold)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:8px}
+.back .hint{color:#BFD3E3}
+.fc-controls{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+select{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy)}
+
+/* builder */
+.timer{font-family:var(--hfont);font-weight:800;font-size:1.4rem;padding:6px 14px;border-radius:12px;background:#fff;border:2px solid var(--line)}
+.timer.low{border-color:var(--red);color:var(--red)}
+.answer,.pool{min-height:60px;display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:14px}
+.answer{background:#fff;border:2px dashed var(--sky);margin:12px 0}
+.pool{background:transparent}
+.chip{padding:8px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:600;color:var(--navy)}
+.answer .chip{background:#E3F5F9;border-color:var(--sky)}
+
+/* chat */
+.chat{background:#fff;border-radius:16px;border:1px solid var(--line);height:340px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:.95rem}
+.msg.bot{background:#E3F5F9;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.tip{background:#FFF6D6;align-self:flex-start;border-left:4px solid var(--gold);font-size:.9rem}
+.chat-form{display:flex;gap:8px;margin-top:12px}
+.chat-form input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font:inherit}
+.note{font-size:.85rem;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px}
+
+/* score badge */
+.score{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--navy);color:#fff;border-radius:999px;padding:10px 16px;box-shadow:var(--shadow);font-weight:600;font-size:.9rem;display:flex;gap:8px;align-items:center}
+.score b{color:var(--gold)}
+@media (max-width:600px){.score{padding:6px 12px;font-size:.8rem;right:10px;bottom:10px}}
+
+/* team */
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--navy));color:#fff;display:grid;place-items:center;font-family:var(--hfont);font-weight:800;font-size:1.3rem;margin-bottom:12px}
+.sources li{margin-bottom:8px}
+footer{background:var(--navy);color:#BFD3E3;padding:32px 0;font-size:.9rem}
+footer a{color:var(--gold)}
+form.contact{display:grid;gap:12px;max-width:520px}
+form.contact input,form.contact textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.ok-msg{color:var(--green);font-weight:600}
+.err-msg{color:var(--red);font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="TilHub басты бет">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6a43 43 0 1 1-23.6 79l-15.9 8.3 4.6-16.4A43 43 0 0 1 50 6z" fill="#00A3C4"/><g fill="none" stroke="#F5B700" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 76V40"/><path d="M50 40C44 28 28 26 25 38c-2.2 9 7.8 14 13 8.2 3-3.4.6-8-3.4-6.6"/><path d="M50 40c6-12 22-14 25-2 2.2 9-7.8 14-13 8.2-3-3.4-.6-8 3.4-6.6"/></g></svg>
+      TilHub
+    </a>
+    <button class="burger" id="burger" aria-label="Мәзір" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#home">Басты бет</a></li>
+      <li><a href="#problem">Мәселе</a></li>
+      <li><a href="#solution">Біздің шешім</a></li>
+      <li><a href="#features">Мүмкіндіктер</a></li>
+      <li><a href="#interactive">Интерактив</a></li>
+      <li><a href="#team">Команда</a></li>
+      <li><a href="#sources">Дереккөздер</a></li>
+      <li><a href="#contact">Байланыс</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="color:var(--gold)">AI Language Hub</span>
+      <h1>Әлемді <em>қазақша</em> үйрен</h1>
+      <p>TilHub — шет тілін қазақ тілі арқылы үйрететін ЖИ платформасы. Деңгейіңді анықта, сөздік жина, нақты жағдаяттарда сөйлесуге жаттық.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#interactive" data-open="test">Деңгейімді анықтау</a>
+        <a class="btn btn-ghost" href="#solution">Қалай жұмыс істейді?</a>
+      </div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M50 6a43 43 0 1 1-23.6 79l-15.9 8.3 4.6-16.4A43 43 0 0 1 50 6z" fill="#00A3C4"/><g fill="none" stroke="#F5B700" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 76V40"/><path d="M50 40C44 28 28 26 25 38c-2.2 9 7.8 14 13 8.2 3-3.4.6-8-3.4-6.6"/><path d="M50 40c6-12 22-14 25-2 2.2 9-7.8 14-13 8.2-3-3.4-.6-8 3.4-6.6"/></g></svg>
+      <div><span class="tag">Learn the world in Kazakh</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <span class="eyebrow">Мәселе</span>
+    <h2>Қазақстан ағылшын тілі бойынша артта қалып отыр</h2>
+    <div class="ornament"></div>
+    <p class="lead">EF English Proficiency Index 2026 бойынша Қазақстан 117 елдің ішінде 99-орында. Бұл — «өте төмен» деңгей.</p>
+    <div class="grid g4" style="margin:28px 0">
+      <div class="card stat"><b>99 / 117</b>EF EPI 2026 рейтингіндегі орын<br><small>Дереккөз: EF, Daryo</small></div>
+      <div class="card stat"><b>424</b>Қазақстанның балы (әлемдік орташа — 485)<br><small>Дереккөз: EF EPI 2026</small></div>
+      <div class="card stat"><b>397</b>Тыңдалым — ең әлсіз дағды<br><small>Дереккөз: EF EPI 2026</small></div>
+      <div class="card stat"><b>30 000 ₸</b>Астана мен Алматыда топтық курс айына осы сомадан басталады<br><small>Дереккөз: Kazinform</small></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Орталық Азия елдері, EF EPI 2026 балы</h3>
+        <div class="bars" id="bars"></div>
+        <div class="avgline">Әлемдік орташа балл — 485</div>
+        <div class="src">Дереккөз: <a href="https://kun.uz/en/78418075" target="_blank" rel="noopener">Kun.uz (EF EPI 2026)</a></div>
+      </div>
+      <div class="card">
+        <h3>Неге бұл маңызды?</h3>
+        <ul>
+          <li>2015 жылы балл 447 еді, 2025 жылы — 417: он жылда 30 балға төмендеді.</li>
+          <li>Алматы қаласы — 467, Қарағанды қаласы — 339: өңірлер арасындағы алшақтық үлкен.</li>
+          <li>«Студент» санатының балы — 404, ел орташасынан төмен.</li>
+          <li>Танымал қосымшаларда қазақ тілі базалық тіл ретінде жоқ.</li>
+        </ul>
+        <div class="src">Дереккөздер: <a href="https://kapital.kz/economic/151947/kazahstan-vhodit-v-chislo-autsajderov-mirovogo-rejtinga-vladeniya-anglijskim-yazykom.html" target="_blank" rel="noopener">Kapital.kz</a>, <a href="https://www.ef.com/assetscdn/WIBIwq6RdJvcD9bc8RMd/cefcom-epi-site/fact-sheets/2026/ef-epi-fact-sheet-kazakhstan-english.pdf" target="_blank" rel="noopener">EF EPI 2026 fact sheet</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" style="background:#fff">
+  <div class="wrap">
+    <span class="eyebrow">Біздің шешім</span>
+    <h2>Жеке ЖИ-мұғалім — қазақ тілінде</h2>
+    <div class="ornament"></div>
+    <p class="lead">TilHub сенің деңгейіңді анықтап, жеке жоспар құрады және барлық ережені ана тіліңде түсіндіреді.</p>
+    <ol class="steps" style="padding:0;margin-top:28px">
+      <li><h3>Тест</h3>10 сұрақ арқылы деңгейіңді (A1–C1) анықтайды.</li>
+      <li><h3>Жоспар</h3>Деңгейге сай сөздік, грамматика, тыңдалым.</li>
+      <li><h3>Қазақша түсіндіру</h3>Ереже мен қате себебі қазақ тілінде.</li>
+      <li><h3>Сөйлесу</h3>ЖИ-серіктеспен нақты жағдаяттарда жаттығу.</li>
+      <li><h3>Тұлпар жолы</h3>Прогресс ұпай мен деңгей арқылы көрінеді.</li>
+    </ol>
+    <h3 style="margin-top:36px">«Тұлпар жолы» деңгейлері</h3>
+    <div class="tulpar" id="tulparStrip">
+      <span data-i="0">Құлын · A1</span><span data-i="1">Тай · A2</span><span data-i="2">Құнан · B1</span><span data-i="3">Дөнен · B2</span><span data-i="4">Тұлпар · C1</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow">Мүмкіндіктер</span>
+    <h2>Duolingo-да жоқ үш ерекшелік</h2>
+    <div class="ornament"></div>
+    <div class="grid g3">
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Қазақ тілі — базалық тіл</h3><p>Грамматика, аударма және қате түсіндірмесі орыс тілі арқылы емес, қазақша беріледі.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>«Өмірлік жағдаят» ЖИ-серіктесі</h3><p>Астанадағы жұмысқа сұхбат, әуежай, IELTS Speaking — қазақстандық нақты сценарийлер.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div><h3>«Тұлпар жолы» ойыны</h3><p>Деңгейлер жылқы жасымен аталады: Құлыннан Тұлпарға дейін. Ұпай — «асық».</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3"/></svg></div><h3>Флеш-карталар</h3><p>Сөзді аудару үшін картаны аудар, айтылуын тыңда.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div><h3>Таймері бар ойын</h3><p>«Сөйлем құра» — 60 секундта сөздерді дұрыс ретке қой.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div><h3>Дауыстап оқу</h3><p>Web Speech API сөз бен сөйлемді ағылшынша айтып береді.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE -->
+<section id="interactive">
+  <div class="wrap">
+    <span class="eyebrow">Интерактив</span>
+    <h2>Қазір байқап көр</h2>
+    <div class="ornament"></div>
+    <div class="tabs" role="tablist" aria-label="Интерактивтер">
+      <button class="tab" role="tab" id="tab-test" aria-controls="p-test" aria-selected="true">1. Деңгей тесті</button>
+      <button class="tab" role="tab" id="tab-cards" aria-controls="p-cards" aria-selected="false">2. Флеш-карталар</button>
+      <button class="tab" role="tab" id="tab-build" aria-controls="p-build" aria-selected="false">3. Сөйлем құра</button>
+      <button class="tab" role="tab" id="tab-chat" aria-controls="p-chat" aria-selected="false">4. ЖИ-серіктес</button>
+    </div>
+
+    <!-- TEST -->
+    <div class="panel show" id="p-test" role="tabpanel" aria-labelledby="tab-test">
+      <div id="testBody"></div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="panel" id="p-cards" role="tabpanel" aria-labelledby="tab-cards">
+      <div class="row between" style="margin-bottom:18px">
+        <label>Тақырып:
+          <select id="fcTopic">
+            <option value="all">Барлығы</option>
+            <option value="study">Оқу</option>
+            <option value="work">Жұмыс</option>
+            <option value="travel">Саяхат</option>
+          </select>
+        </label>
+        <span class="muted" id="fcCount"></span>
+      </div>
+      <div class="fc-wrap">
+        <button class="flashcard" id="flashcard" aria-label="Картаны аудару">
+          <div class="face front"><div class="word" id="fcWord"></div><div class="hint" id="fcEx"></div><div class="hint">Аудару үшін бас</div></div>
+          <div class="face back"><div class="word" id="fcKz"></div><div class="hint" id="fcExKz"></div></div>
+        </button>
+      </div>
+      <div class="fc-controls">
+        <button class="btn btn-line" id="fcPrev">← Алдыңғы</button>
+        <button class="btn btn-sky" id="fcSpeak">🔊 Тыңдау</button>
+        <button class="btn btn-line" id="fcKnow">✓ Білемін (+1 асық)</button>
+        <button class="btn btn-line" id="fcNext">Келесі →</button>
+      </div>
+      <p class="feedback" id="fcFeedback" style="text-align:center"></p>
+    </div>
+
+    <!-- BUILDER -->
+    <div class="panel" id="p-build" role="tabpanel" aria-labelledby="tab-build">
+      <div class="row between">
+        <div><b>Сөйлем құра</b> <span class="muted">· сөздерді басып, дұрыс ретке қой</span></div>
+        <div class="row"><span class="muted" id="bScore">Ұпай: 0</span><span class="timer" id="bTimer">60</span></div>
+      </div>
+      <p style="margin-top:16px">Қазақшасы: <b id="bKz">—</b></p>
+      <div class="answer" id="bAnswer" aria-label="Сенің сөйлемің"></div>
+      <div class="pool" id="bPool"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-gold" id="bStart">Бастау</button>
+        <button class="btn btn-sky" id="bCheck" disabled>Тексеру</button>
+        <button class="btn btn-line" id="bClear" disabled>Тазалау</button>
+        <button class="btn btn-line" id="bSkip" disabled>Өткізу</button>
+      </div>
+      <p class="feedback" id="bFeedback"></p>
+    </div>
+
+    <!-- CHAT -->
+    <div class="panel" id="p-chat" role="tabpanel" aria-labelledby="tab-chat">
+      <div class="row between" style="margin-bottom:12px">
+        <label>Жағдаят:
+          <select id="scenario">
+            <option value="interview">Астанада жұмысқа сұхбат</option>
+            <option value="airport">Әуежайда</option>
+            <option value="ielts">IELTS Speaking Part 1</option>
+          </select>
+        </label>
+        <button class="btn btn-line" id="chatRestart">Қайта бастау</button>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form class="chat-form" id="chatForm" autocomplete="off">
+        <input id="chatInput" placeholder="Ағылшынша жауап жаз..." aria-label="Жауабың">
+        <button class="btn btn-sky" type="submit">Жіберу</button>
+      </form>
+      <div class="note">Демо нұсқа: бұл серіктес браузерде ережелер бойынша жұмыс істейді (жиі қателерді, ұзындықты, кілт сөздерді тексереді). Толық нұсқада жауаптарды тіл моделі (ChatGPT/Gemini API) талдайды. Жауаптар серверге жіберілмейді; асық ұпайлары тек осы браузерде сақталады.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="background:#fff">
+  <div class="wrap">
+    <span class="eyebrow">Команда</span>
+    <h2>Жоба авторлары</h2>
+    <div class="ornament"></div>
+    <div class="grid g4">
+      <div class="card"><div class="avatar">1</div><h3>Студент 1</h3><p class="muted">Жоба жетекшісі · мәселе, деректер, мақсат</p></div>
+      <div class="card"><div class="avatar">2</div><h3>Студент 2</h3><p class="muted">ЖИ-контент · промпттар, тексеру, этика</p></div>
+      <div class="card"><div class="avatar">3</div><h3>Студент 3</h3><p class="muted">Дизайн және сайт · эмблема, интерактив</p></div>
+      <div class="card"><div class="avatar">4</div><h3>Студент 4</h3><p class="muted">Медиа · бейнеролик, инфографика, QR</p></div>
+    </div>
+    <p class="muted" style="margin-top:20px">Абай атындағы ҚазҰПУ, 3-курс · «Жасанды интеллект негіздері» · Оқытушы: Қабылбекова М.К.</p>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <div class="wrap">
+    <span class="eyebrow">Дереккөздер</span>
+    <h2>Деректер қайдан алынды</h2>
+    <div class="ornament"></div>
+    <ol class="sources">
+      <li><a href="https://www.ef.com/assetscdn/WIBIwq6RdJvcD9bc8RMd/cefcom-epi-site/fact-sheets/2026/ef-epi-fact-sheet-kazakhstan-english.pdf" target="_blank" rel="noopener">EF English Proficiency Index 2026 — Kazakhstan fact sheet</a></li>
+      <li><a href="https://www.ef.com/assetscdn/cefcom-epi-site/fact-sheets/2025/ef-epi-fact-sheet-kazakhstan-english.pdf" target="_blank" rel="noopener">EF English Proficiency Index 2025 — Kazakhstan fact sheet</a></li>
+      <li><a href="https://kun.uz/en/78418075" target="_blank" rel="noopener">Kun.uz — EF EPI 2026, Орталық Азия елдері</a></li>
+      <li><a href="https://daryo.uz/en/2026/11/25/uzbekistan-climbs-three-places-in-global-english-proficiency-ranking-despite-lower-score/" target="_blank" rel="noopener">Daryo — EF EPI 2026, 117 ел</a></li>
+      <li><a href="https://kapital.kz/economic/151947/kazahstan-vhodit-v-chislo-autsajderov-mirovogo-rejtinga-vladeniya-anglijskim-yazykom.html" target="_blank" rel="noopener">Kapital.kz — Қазақстанның EF EPI динамикасы</a></li>
+      <li><a href="https://www.inform.kz/ru/skolko-stoyat-yazikovie-kursi-v-raznih-gorodah-kazahstana-c5928c" target="_blank" rel="noopener">Kazinform — Қазақстан қалаларындағы тіл курстарының бағасы</a></li>
+      <li><a href="https://stat.gov.kz/ru/industries/socialstatistics/stat-edu-science-inno/publications/358722/" target="_blank" rel="noopener">ҚР Ұлттық статистика бюросы — Жоғары білім, 2025–2026 оқу жылы</a></li>
+      <li><a href="https://duolingo.fandom.com/wiki/Kazakh" target="_blank" rel="noopener">Duolingo Wiki — қазақ тілі курсы туралы</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:#fff">
+  <div class="wrap grid g2" style="align-items:start">
+    <div>
+      <span class="eyebrow">Байланыс</span>
+      <h2>Пилотқа қатысқың келе ме?</h2>
+      <div class="ornament"></div>
+      <p class="lead">Атыңды және поштаңды қалдыр — пилот басталғанда хабарласамыз.</p>
+      <p class="muted">Email: tilhub.team@example.com · Instagram: @tilhub.kz</p>
+    </div>
+    <form class="contact" id="contactForm" novalidate>
+      <input id="cName" placeholder="Атың" aria-label="Атың">
+      <input id="cEmail" type="email" placeholder="Email" aria-label="Email">
+      <textarea id="cMsg" rows="4" placeholder="Қай тілді үйренгің келеді?" aria-label="Хабарлама"></textarea>
+      <button class="btn btn-sky" type="submit">Жіберу</button>
+      <div id="cStatus" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<div class="score" id="scoreBadge" title="Тұлпар жолы">Асық: <b id="asyq">0</b> · <span id="stage">Құлын</span></div>
+
+<footer>
+  <div class="wrap row between">
+    <div>© 2026 TilHub · Әлемді қазақша үйрен</div>
+    <div>Абай атындағы ҚазҰПУ · <a href="#home">Жоғарыға ↑</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+/* ---------- storage (safe) ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- Tulpar score ---------- */
+const STAGES = ['Құлын','Тай','Құнан','Дөнен','Тұлпар'];
+let asyq = store.get('tilhub_asyq', 0);
+function stageIndex(n){ return n >= 60 ? 4 : n >= 40 ? 3 : n >= 20 ? 2 : n >= 8 ? 1 : 0; }
+function renderScore(){
+  $('#asyq').textContent = asyq;
+  const i = stageIndex(asyq);
+  $('#stage').textContent = STAGES[i];
+  $$('#tulparStrip span').forEach(s => s.classList.toggle('on', Number(s.dataset.i) <= i));
+}
+function addAsyq(n){ asyq += n; store.set('tilhub_asyq', asyq); renderScore(); }
+renderScore();
+
+/* ---------- nav ---------- */
+const burger = $('#burger'), menu = $('#menu');
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', String(open));
+});
+$$('#menu a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }));
+const sections = $$('main section[id]');
+const links = $$('#menu a');
+if ('IntersectionObserver' in window){
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(s => io.observe(s));
+}
+
+/* ---------- bars chart ---------- */
+const barData = [
+  ['Түрікменстан',476],['Қырғызстан',445],['Қазақстан',424],['Өзбекстан',421],['Тәжікстан',405]
+];
+const barsEl = $('#bars');
+barData.forEach(([n,v]) => {
+  const row = document.createElement('div');
+  row.className = 'bar' + (n === 'Қазақстан' ? ' kz' : '');
+  row.innerHTML = '<span>'+n+'</span><div class="track"><div class="fill" data-w="'+(v/700*100)+'"></div></div><span>'+v+'</span>';
+  barsEl.appendChild(row);
+});
+function growBars(){ $$('#bars .fill').forEach(f => f.style.width = f.dataset.w + '%'); }
+if ('IntersectionObserver' in window){
+  const bo = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ growBars(); bo.disconnect(); } });
+  bo.observe(barsEl);
+} else growBars();
+
+/* ---------- tabs ---------- */
+const tabs = $$('.tab');
+function openTab(id){
+  tabs.forEach(t => {
+    const on = t.id === 'tab-' + id;
+    t.setAttribute('aria-selected', String(on));
+    $('#' + t.getAttribute('aria-controls')).classList.toggle('show', on);
+  });
+  if (id === 'chat' && !chatStarted) startChat();
+}
+tabs.forEach(t => t.addEventListener('click', () => openTab(t.id.replace('tab-',''))));
+$$('[data-open]').forEach(a => a.addEventListener('click', () => openTab(a.dataset.open)));
+
+/* ---------- speech ---------- */
+function speak(text){
+  if (!('speechSynthesis' in window)) { return false; }
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ---------- 1. LEVEL TEST ---------- */
+const QUESTIONS = [
+  {lvl:'A1', q:'She ___ a student.', o:['am','is','are','be'], a:1, why:'He/She/It-пен «is» қолданылады.'},
+  {lvl:'A1', q:'I ___ coffee every morning.', o:['drinks','drinking','drink','am drink'], a:2, why:'Present Simple, «I»-мен етістік -s жалғаусыз.'},
+  {lvl:'A2', q:'Yesterday we ___ to Almaty.', o:['go','went','gone','goes'], a:1, why:'«Yesterday» — өткен шақ, go → went.'},
+  {lvl:'A2', q:'There isn\'t ___ milk in the fridge.', o:['some','many','a','any'], a:3, why:'Болымсыз сөйлемде «any» қолданылады.'},
+  {lvl:'B1', q:'If it rains tomorrow, we ___ at home.', o:['will stay','stay','would stay','stayed'], a:0, why:'First Conditional: if + Present, will + етістік.'},
+  {lvl:'B1', q:'I have lived in Astana ___ 2020.', o:['for','since','from','during'], a:1, why:'Нақты уақыт нүктесімен «since» келеді.'},
+  {lvl:'B2', q:'The report ___ by the manager before the meeting started.', o:['was checked','has checked','had been checked','checked'], a:2, why:'Өткен оқиғадан бұрын болған іс: Past Perfect Passive.'},
+  {lvl:'B2', q:'I wish I ___ more time to study last year.', o:['had','had had','have had','would have'], a:1, why:'Өткенге өкініш: wish + Past Perfect.'},
+  {lvl:'C1', q:'Hardly ___ the room when the phone rang.', o:['I had entered','I entered','had I entered','did I enter'], a:2, why:'«Hardly» сөйлем басында тұрса, инверсия: had I entered.'},
+  {lvl:'C1', q:'Her explanation was so ___ that everyone understood it at once.', o:['vague','lucid','obscure','tedious'], a:1, why:'«Lucid» — анық, түсінікті.'}
+];
+const LEVELS = [
+  {max:2, code:'A1', name:'Құлын', txt:'Бастапқы деңгей. Негізгі сөздік пен Present Simple-ден баста.'},
+  {max:4, code:'A2', name:'Тай', txt:'Қарапайым жағдаяттарда сөйлесе аласың. Өткен шақ пен сөздікті күшейт.'},
+  {max:6, code:'B1', name:'Құнан', txt:'Орта деңгей. Шартты сөйлемдер мен тыңдалымға көңіл бөл.'},
+  {max:8, code:'B2', name:'Дөнен', txt:'Жақсы деңгей. Академиялық жазылым мен IELTS-ке дайындалуға болады.'},
+  {max:10,code:'C1', name:'Тұлпар', txt:'Жоғары деңгей! Күрделі құрылымдар мен стильді жетілдір.'}
+];
+let tIdx = 0, tScore = 0, tLocked = false;
+const testBody = $('#testBody');
+function renderTestIntro(){
+  testBody.innerHTML = '<div class="result"><h3>Деңгей тесті · 10 сұрақ · ~3 минут</h3>'+
+    '<p class="muted">Сұрақтар A1-ден C1-ге дейін қиындайды. Әр жауаптан кейін түсіндірме қазақша беріледі.</p>'+
+    '<button class="btn btn-gold" id="tStart">Тестті бастау</button></div>';
+  $('#tStart').addEventListener('click', () => { tIdx = 0; tScore = 0; renderQuestion(); });
+}
+function renderQuestion(){
+  tLocked = false;
+  const Q = QUESTIONS[tIdx];
+  testBody.innerHTML =
+    '<div class="row between"><span class="muted">Сұрақ '+(tIdx+1)+' / '+QUESTIONS.length+'</span><span class="muted">Деңгей: '+Q.lvl+'</span></div>'+
+    '<div class="progress"><div style="width:'+(tIdx/QUESTIONS.length*100)+'%"></div></div>'+
+    '<div class="q">'+Q.q+'</div><div class="opts" id="tOpts"></div>'+
+    '<div class="feedback" id="tFb"></div>'+
+    '<div class="row" style="margin-top:8px"><button class="btn btn-sky" id="tNext" disabled>'+(tIdx === QUESTIONS.length-1 ? 'Нәтижені көру' : 'Келесі')+'</button></div>';
+  const opts = $('#tOpts');
+  Q.o.forEach((o,i) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = o;
+    b.addEventListener('click', () => answerTest(i, b));
+    opts.appendChild(b);
+  });
+  $('#tNext').addEventListener('click', () => {
+    tIdx++;
+    if (tIdx < QUESTIONS.length) renderQuestion(); else renderTestResult();
+  });
+}
+function answerTest(i, btn){
+  if (tLocked) return; tLocked = true;
+  const Q = QUESTIONS[tIdx];
+  const all = $$('#tOpts .opt');
+  all.forEach(b => b.disabled = true);
+  all[Q.a].classList.add('ok');
+  const fb = $('#tFb');
+  if (i === Q.a){ tScore++; fb.innerHTML = '<span style="color:var(--green)">✓ Дұрыс!</span> ' + Q.why; }
+  else { btn.classList.add('bad'); fb.innerHTML = '<span style="color:var(--red)">✗ Қате.</span> Дұрысы: <b>'+Q.o[Q.a]+'</b>. ' + Q.why; }
+  $('#tNext').disabled = false;
+}
+function renderTestResult(){
+  const L = LEVELS.find(l => tScore <= l.max);
+  addAsyq(tScore);
+  store.set('tilhub_level', L.code);
+  testBody.innerHTML = '<div class="result">'+
+    '<div class="progress"><div style="width:100%"></div></div>'+
+    '<p class="muted">Сенің деңгейің</p><div class="level">'+L.code+'</div>'+
+    '<h3 style="margin-top:8px">«'+L.name+'»</h3>'+
+    '<p>'+tScore+' / '+QUESTIONS.length+' дұрыс жауап. '+L.txt+'</p>'+
+    '<p class="muted">+'+tScore+' асық қосылды. Бұл — қысқа диагностика, ресми CEFR сертификаты емес.</p>'+
+    '<div class="cta" style="justify-content:center"><button class="btn btn-gold" id="tAgain">Қайта тапсыру</button>'+
+    '<button class="btn btn-line" id="tToCards">Флеш-карталарға өту →</button></div></div>';
+  $('#tAgain').addEventListener('click', () => { tIdx = 0; tScore = 0; renderQuestion(); });
+  $('#tToCards').addEventListener('click', () => openTab('cards'));
+}
+renderTestIntro();
+
+/* ---------- 2. FLASHCARDS ---------- */
+const WORDS = [
+  {en:'knowledge', kz:'білім', ex:'Knowledge is power.', exKz:'Білім — күш.', t:'study'},
+  {en:'research', kz:'зерттеу', ex:'She does research on climate.', exKz:'Ол климатты зерттейді.', t:'study'},
+  {en:'achievement', kz:'жетістік', ex:'Graduation is a big achievement.', exKz:'Оқу бітіру — үлкен жетістік.', t:'study'},
+  {en:'skill', kz:'дағды', ex:'Listening is an important skill.', exKz:'Тыңдау — маңызды дағды.', t:'study'},
+  {en:'improve', kz:'жақсарту', ex:'I want to improve my English.', exKz:'Мен ағылшын тілімді жақсартқым келеді.', t:'study'},
+  {en:'schedule', kz:'кесте', ex:'Check the class schedule.', exKz:'Сабақ кестесін тексер.', t:'study'},
+  {en:'interview', kz:'сұхбат', ex:'My job interview is on Monday.', exKz:'Жұмысқа сұхбатым дүйсенбіде.', t:'work'},
+  {en:'experience', kz:'тәжірибе', ex:'Do you have work experience?', exKz:'Жұмыс тәжірибеңіз бар ма?', t:'work'},
+  {en:'career', kz:'мансап', ex:'She built a career in IT.', exKz:'Ол IT саласында мансап құрды.', t:'work'},
+  {en:'deadline', kz:'соңғы мерзім', ex:'The deadline is Friday.', exKz:'Соңғы мерзім — жұма.', t:'work'},
+  {en:'reliable', kz:'сенімді', ex:'He is a reliable colleague.', exKz:'Ол — сенімді әріптес.', t:'work'},
+  {en:'opportunity', kz:'мүмкіндік', ex:'This job is a great opportunity.', exKz:'Бұл жұмыс — керемет мүмкіндік.', t:'work'},
+  {en:'luggage', kz:'жүк', ex:'Where can I collect my luggage?', exKz:'Жүгімді қайдан алуға болады?', t:'travel'},
+  {en:'departure', kz:'ұшып шығу', ex:'Departure is at 9 a.m.', exKz:'Ұшып шығу таңғы 9-да.', t:'travel'},
+  {en:'ticket', kz:'билет', ex:'I bought a train ticket.', exKz:'Мен пойызға билет алдым.', t:'travel'},
+  {en:'journey', kz:'сапар', ex:'Have a safe journey!', exKz:'Сапарың сәтті болсын!', t:'travel'},
+  {en:'abroad', kz:'шетелде', ex:'I want to study abroad.', exKz:'Мен шетелде оқығым келеді.', t:'travel'},
+  {en:'reservation', kz:'брондау', ex:'I have a hotel reservation.', exKz:'Менде қонақүй брондауы бар.', t:'travel'}
+];
+let fcList = WORDS.slice(), fcI = 0;
+const known = new Set(store.get('tilhub_known', []));
+const flash = $('#flashcard');
+function renderCard(){
+  const w = fcList[fcI];
+  flash.classList.remove('flipped');
+  $('#fcWord').textContent = w.en;
+  $('#fcEx').textContent = w.ex;
+  $('#fcKz').textContent = w.kz;
+  $('#fcExKz').textContent = w.exKz;
+  $('#fcCount').textContent = (fcI+1) + ' / ' + fcList.length + ' · білетінім: ' + fcList.filter(x => known.has(x.en)).length;
+  $('#fcKnow').disabled = known.has(w.en);
+  $('#fcFeedback').textContent = '';
+}
+flash.addEventListener('click', () => flash.classList.toggle('flipped'));
+$('#fcNext').addEventListener('click', () => { fcI = (fcI + 1) % fcList.length; renderCard(); });
+$('#fcPrev').addEventListener('click', () => { fcI = (fcI - 1 + fcList.length) % fcList.length; renderCard(); });
+$('#fcSpeak').addEventListener('click', () => {
+  const w = fcList[fcI];
+  if (!speak(w.en + '. ' + w.ex)) $('#fcFeedback').textContent = 'Бұл браузер дауыстап оқуды қолдамайды.';
+});
+$('#fcKnow').addEventListener('click', () => {
+  const w = fcList[fcI];
+  if (known.has(w.en)) return;
+  known.add(w.en); store.set('tilhub_known', Array.from(known));
+  addAsyq(1);
+  $('#fcFeedback').textContent = '«' + w.en + '» — білетін сөздерге қосылды. +1 асық';
+  $('#fcKnow').disabled = true;
+  $('#fcCount').textContent = (fcI+1) + ' / ' + fcList.length + ' · білетінім: ' + fcList.filter(x => known.has(x.en)).length;
+});
+$('#fcTopic').addEventListener('change', e => {
+  const v = e.target.value;
+  fcList = v === 'all' ? WORDS.slice() : WORDS.filter(w => w.t === v);
+  fcI = 0; renderCard();
+});
+renderCard();
+
+/* ---------- 3. SENTENCE BUILDER ---------- */
+const SENTENCES = [
+  {en:'I want to study abroad', kz:'Мен шетелде оқығым келеді.'},
+  {en:'Where is the nearest bus stop', kz:'Ең жақын аялдама қайда?'},
+  {en:'She has been learning English for two years', kz:'Ол екі жыл бойы ағылшын тілін үйреніп жүр.'},
+  {en:'Could you tell me about your experience', kz:'Тәжірибеңіз туралы айтып бере аласыз ба?'},
+  {en:'My flight to London leaves at nine', kz:'Лондонға ұшағым сағат тоғызда ұшады.'},
+  {en:'Practice makes perfect', kz:'Жаттыға берсең, шебер боласың.'},
+  {en:'I am interested in this position', kz:'Мені бұл лауазым қызықтырады.'},
+  {en:'How much does this ticket cost', kz:'Бұл билет қанша тұрады?'}
+];
+let bOrder = [], bI = 0, bPts = 0, bTime = 60, bTimer = null, bPicked = [];
+function shuffle(a){ const r = a.slice(); for (let i = r.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [r[i],r[j]] = [r[j],r[i]]; } return r; }
+function bSetButtons(on){ ['#bCheck','#bClear','#bSkip'].forEach(s => $(s).disabled = !on); }
+function bRender(){
+  const S = bOrder[bI];
+  $('#bKz').textContent = S.kz;
+  const words = S.en.split(' ');
+  let mixed = shuffle(words);
+  if (mixed.join(' ') === S.en && words.length > 1) mixed = mixed.reverse();
+  bPicked = [];
+  const pool = $('#bPool'), ans = $('#bAnswer');
+  pool.innerHTML = ''; ans.innerHTML = '';
+  mixed.forEach((w, i) => {
+    const c = document.createElement('button');
+    c.className = 'chip'; c.textContent = w; c.dataset.i = i;
+    c.addEventListener('click', () => {
+      if (c.parentElement === pool){ ans.appendChild(c); bPicked.push(c); }
+      else { pool.appendChild(c); bPicked = bPicked.filter(x => x !== c); }
+    });
+    pool.appendChild(c);
+  });
+  $('#bFeedback').textContent = '';
+}
+function bTick(){
+  bTime--; $('#bTimer').textContent = bTime;
+  $('#bTimer').classList.toggle('low', bTime <= 10);
+  if (bTime <= 0) bEnd('Уақыт бітті!');
+}
+function bEnd(msg){
+  clearInterval(bTimer); bTimer = null;
+  bSetButtons(false);
+  $('#bStart').disabled = false; $('#bStart').textContent = 'Қайта ойнау';
+  $('#bFeedback').innerHTML = msg + ' Нәтиже: <b>' + bPts + '</b> ұпай. +' + bPts + ' асық.';
+  addAsyq(bPts);
+}
+$('#bStart').addEventListener('click', () => {
+  bOrder = shuffle(SENTENCES); bI = 0; bPts = 0; bTime = 60;
+  $('#bScore').textContent = 'Ұпай: 0'; $('#bTimer').textContent = '60'; $('#bTimer').classList.remove('low');
+  $('#bStart').disabled = true; bSetButtons(true);
+  bRender();
+  clearInterval(bTimer); bTimer = setInterval(bTick, 1000);
+});
+$('#bCheck').addEventListener('click', () => {
+  const got = Array.from($('#bAnswer').children).map(c => c.textContent).join(' ');
+  const S = bOrder[bI];
+  if (got === S.en){
+    bPts++; $('#bScore').textContent = 'Ұпай: ' + bPts;
+    speak(S.en);
+    bI++;
+    if (bI >= bOrder.length){ bEnd('Барлық сөйлем дайын!'); return; }
+    bRender();
+    $('#bFeedback').innerHTML = '<span style="color:var(--green)">✓ Дұрыс!</span> «' + S.en + '». Келесі сөйлем.';
+  } else {
+    $('#bFeedback').innerHTML = '<span style="color:var(--red)">✗ Әлі дұрыс емес.</span> Кеңес: ағылшын сөйлемінде бастауыш → баяндауыш → толықтауыш тәртібі сақталады.';
+  }
+});
+$('#bClear').addEventListener('click', () => { Array.from($('#bAnswer').children).forEach(c => $('#bPool').appendChild(c)); bPicked = []; });
+$('#bSkip').addEventListener('click', () => {
+  const S = bOrder[bI];
+  bI++;
+  if (bI >= bOrder.length){ bEnd('Сөйлемдер бітті.'); return; }
+  bRender();
+  $('#bFeedback').innerHTML = 'Өткізілді. Дұрысы: «' + S.en + '».';
+});
+
+/* ---------- 4. AI PARTNER (rule-based demo) ---------- */
+const SCEN = {
+  interview: {
+    intro:'Сценарий: Астанадағы халықаралық компанияда жұмысқа сұхбат. Мен — HR менеджермін.',
+    qs:[
+      {q:'Hello! Please tell me a little about yourself.', keys:['i am','i\'m','student','study','name','years old','from']},
+      {q:'Why do you want to work for our company?', keys:['because','want','interested','opportunity','grow','learn','experience']},
+      {q:'What are your strengths?', keys:['strength','good at','responsible','team','hard-working','reliable','fast learner']},
+      {q:'Where do you see yourself in five years?', keys:['will','plan','hope','become','manager','career','future']}
+    ]
+  },
+  airport: {
+    intro:'Сценарий: Алматы әуежайы, тіркеу (check-in) бөлімі. Мен — әуекомпания қызметкерімін.',
+    qs:[
+      {q:'Good morning! May I see your passport and ticket, please?', keys:['here','yes','sure','of course','passport']},
+      {q:'Do you have any luggage to check in?', keys:['yes','no','one','bag','suitcase','luggage']},
+      {q:'Would you like a window or an aisle seat?', keys:['window','aisle','prefer','like']},
+      {q:'Your flight boards at gate 5. Do you have any questions?', keys:['where','how','when','thank','no','gate']}
+    ]
+  },
+  ielts: {
+    intro:'Сценарий: IELTS Speaking, Part 1. Мен — емтихан алушымын. Толық сөйлеммен жауап бер.',
+    qs:[
+      {q:'Let\'s talk about your hometown. Where are you from?', keys:['from','city','town','born','live']},
+      {q:'What do you like most about your hometown?', keys:['like','because','people','nature','mountains','food','beautiful']},
+      {q:'Do you prefer studying in the morning or in the evening? Why?', keys:['prefer','morning','evening','because']},
+      {q:'How do you usually spend your weekends?', keys:['usually','often','weekend','friends','family','read','watch']}
+    ]
+  }
+};
+const MISTAKES = [
+  {re:/\bi am agree\b/i, fix:'«I am agree» → «I agree». Agree — етістік, «am» керек емес.'},
+  {re:/\b(he|she|it) (go|have|do|want|like|work|live)\b/i, fix:'He/She/It-тен кейін етістікке -s/-es жалғанады: he goes, she has, it works.'},
+  {re:/\bi (goes|has|does|wants|likes|works|lives)\b/i, fix:'«I»-мен етістік -s жалғаусыз: I go, I have, I work.'},
+  {re:/\bmore better\b/i, fix:'«more better» → «better». Салыстырмалы шырай екі рет қойылмайды.'},
+  {re:/\bdid (went|saw|came|ate|took)\b/i, fix:'«did»-тен кейін етістік бастапқы формада: did go, did see.'},
+  {re:/\bi has\b/i, fix:'«I has» → «I have».'},
+  {re:/\bexplain me\b/i, fix:'«explain me» → «explain to me».'}
+];
+let chatStarted = false, cQ = 0, cScen = 'interview';
+const chat = $('#chat');
+function addMsg(text, who){
+  const d = document.createElement('div');
+  d.className = 'msg ' + who; d.textContent = text;
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+}
+function startChat(){
+  chatStarted = true; chat.innerHTML = ''; cQ = 0;
+  cScen = $('#scenario').value;
+  const S = SCEN[cScen];
+  addMsg(S.intro, 'tip');
+  setTimeout(() => { addMsg(S.qs[0].q, 'bot'); speak(S.qs[0].q); }, 300);
+  $('#chatInput').disabled = false;
+}
+function review(text, Q){
+  const tips = [];
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (/[а-яәғқңөұүһі]/i.test(text)) tips.push('Ағылшынша жазуға тырыс. Сөз есіңе түспесе, ұқсас қарапайым сөзді қолдан.');
+  if (words.length < 4) tips.push('Жауап тым қысқа. Толық сөйлеммен жауап бер (кемінде 6–8 сөз) және бір себеп қос.');
+  if (text.trim() && text.trim()[0] !== text.trim()[0].toUpperCase()) tips.push('Сөйлемді бас әріппен баста.');
+  MISTAKES.forEach(m => { if (m.re.test(text)) tips.push(m.fix); });
+  const low = text.toLowerCase();
+  const hit = Q.keys.some(k => low.includes(k));
+  if (!hit && words.length >= 4) tips.push('Сұраққа тікелей жауап берілмеген сияқты. Сұрақтағы негізгі сөзді жауапта қайтала.');
+  return tips;
+}
+$('#chatForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = $('#chatInput'); const text = inp.value.trim();
+  if (!text || !chatStarted) return;
+  const S = SCEN[cScen];
+  if (cQ >= S.qs.length) return;
+  addMsg(text, 'user'); inp.value = '';
+  const tips = review(text, S.qs[cQ]);
+  setTimeout(() => {
+    if (tips.length) addMsg('Кеңес: ' + tips.join(' '), 'tip');
+    else { addMsg('Жарайсың! Жауап толық әрі түсінікті. +2 асық', 'tip'); addAsyq(2); }
+    cQ++;
+    if (cQ < S.qs.length){ addMsg(S.qs[cQ].q, 'bot'); speak(S.qs[cQ].q); }
+    else { addMsg('Thank you! That\'s the end of our conversation.', 'bot'); addMsg('Сценарий аяқталды. «Қайта бастау» арқылы басқа жағдаятты таңда.', 'tip'); inp.disabled = true; }
+  }, 400);
+});
+$('#chatRestart').addEventListener('click', startChat);
+$('#scenario').addEventListener('change', startChat);
+
+/* ---------- contact ---------- */
+$('#contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#cName').value.trim(), email = $('#cEmail').value.trim();
+  const st = $('#cStatus');
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    st.className = 'err-msg'; st.textContent = 'Атыңды және дұрыс email-ді енгіз.'; return;
+  }
+  st.className = 'ok-msg'; st.textContent = 'Рақмет, ' + name + '! Өтінішің қабылданды (демо: деректер серверге жіберілмейді).';
+  e.target.reset();
+});
+})();
+</script>
+</body>
+</html>
