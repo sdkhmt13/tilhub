@@ -829,7 +829,8 @@ $('#chatRestart').addEventListener('click', startChat);
 $('#scenario').addEventListener('change', startChat);
 
 /* ---------- contact ---------- */
-const FEEDBACK_URL = 'https://formsubmit.co/ajax/fb95aa44905083898a1a363c8725611e';
+const FEEDBACK_URL = 'https://api.web3forms.com/submit';
+const FEEDBACK_KEY = 'f60f4077-e6b8-4772-aafe-8a22cc9397ba'; // Web3Forms access key
 const FEEDBACK_TIMEOUT = 25000;
 $('#contactForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -850,27 +851,22 @@ $('#contactForm').addEventListener('submit', async e => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
+        access_key: FEEDBACK_KEY,
+        subject: 'TilHub: жаңа өтініш — ' + name,
+        from_name: 'TilHub сайты',
         name, email, message: msg || '—',
-        _subject: 'TilHub: жаңа өтініш — ' + name,
-        _replyto: email,
-        _template: 'table',
-        _captcha: 'false'
+        botcheck: false
       })
     });
     clearTimeout(timer);
     const data = await res.json().catch(() => ({}));
-    console.log('FormSubmit:', res.status, data);
+    console.log('Web3Forms:', res.status, data);
     const info = String(data.message || '');
-    if (/activat/i.test(info)) {
-      st.className = 'err-msg';
-      st.textContent = 'Форма әлі белсендірілмеген: Abzalazat2004@gmail.com поштасына FormSubmit хаты жіберілді (Спам қалтасын да тексер). «Activate Form» батырмасын басып, қайта жібер.';
-      return;
-    }
-    if (!res.ok || String(data.success) === 'false') throw new Error(info || ('HTTP ' + res.status));
+    if (!res.ok || data.success !== true) throw new Error(info || ('HTTP ' + res.status));
     st.className = 'ok-msg'; st.textContent = 'Рақмет, ' + name + '! Өтінішің жіберілді, жақын арада хабарласамыз.';
     form.reset();
   } catch (err) {
-    console.error('FormSubmit error:', err);
+    console.error('Web3Forms error:', err);
     if (err && err.name === 'AbortError') err = new Error('сервер жауап бермеді');
     st.className = 'err-msg';
     st.textContent = 'Жіберу мүмкін болмады (' + (err && err.message ? err.message : 'желі қатесі') + '). Кейінірек қайталап көр немесе Abzalazat2004@gmail.com поштасына жаз.';
