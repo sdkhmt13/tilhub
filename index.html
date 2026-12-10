@@ -854,12 +854,20 @@ $('#contactForm').addEventListener('submit', async e => {
       })
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
+    console.log('FormSubmit:', res.status, data);
+    const info = String(data.message || '');
+    if (/activat/i.test(info)) {
+      st.className = 'err-msg';
+      st.textContent = 'Форма әлі белсендірілмеген: Abzalazat2004@gmail.com поштасына FormSubmit хаты жіберілді (Спам қалтасын да тексер). «Activate Form» батырмасын басып, қайта жібер.';
+      return;
+    }
+    if (!res.ok || String(data.success) === 'false') throw new Error(info || ('HTTP ' + res.status));
     st.className = 'ok-msg'; st.textContent = 'Рақмет, ' + name + '! Өтінішің жіберілді, жақын арада хабарласамыз.';
     form.reset();
   } catch (err) {
+    console.error('FormSubmit error:', err);
     st.className = 'err-msg';
-    st.textContent = 'Жіберу мүмкін болмады. Кейінірек қайталап көр немесе Abzalazat2004@gmail.com поштасына жаз.';
+    st.textContent = 'Жіберу мүмкін болмады (' + (err && err.message ? err.message : 'желі қатесі') + '). Кейінірек қайталап көр немесе Abzalazat2004@gmail.com поштасына жаз.';
   } finally {
     btn.disabled = false; btn.textContent = 'Жіберу';
   }
