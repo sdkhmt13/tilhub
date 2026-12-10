@@ -829,7 +829,8 @@ $('#chatRestart').addEventListener('click', startChat);
 $('#scenario').addEventListener('change', startChat);
 
 /* ---------- contact ---------- */
-const FEEDBACK_URL = 'https://formsubmit.co/ajax/Abzalazat2004@gmail.com';
+const FEEDBACK_URL = 'https://formsubmit.co/ajax/fb95aa44905083898a1a363c8725611e';
+const FEEDBACK_TIMEOUT = 25000;
 $('#contactForm').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target;
@@ -842,7 +843,10 @@ $('#contactForm').addEventListener('submit', async e => {
   btn.disabled = true; btn.textContent = 'Жіберілуде...';
   st.className = ''; st.textContent = '';
   try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), FEEDBACK_TIMEOUT);
     const res = await fetch(FEEDBACK_URL, {
+      signal: ctrl.signal,
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
@@ -853,6 +857,7 @@ $('#contactForm').addEventListener('submit', async e => {
         _captcha: 'false'
       })
     });
+    clearTimeout(timer);
     const data = await res.json().catch(() => ({}));
     console.log('FormSubmit:', res.status, data);
     const info = String(data.message || '');
@@ -866,6 +871,7 @@ $('#contactForm').addEventListener('submit', async e => {
     form.reset();
   } catch (err) {
     console.error('FormSubmit error:', err);
+    if (err && err.name === 'AbortError') err = new Error('сервер жауап бермеді');
     st.className = 'err-msg';
     st.textContent = 'Жіберу мүмкін болмады (' + (err && err.message ? err.message : 'желі қатесі') + '). Кейінірек қайталап көр немесе Abzalazat2004@gmail.com поштасына жаз.';
   } finally {
